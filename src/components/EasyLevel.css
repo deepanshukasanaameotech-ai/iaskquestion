@@ -1,0 +1,175 @@
+/* =======================
+   Variables & Global Reset
+======================= */
+:root {
+  --bg-primary: #26263a;
+  --bg-secondary: #1b1b2b;
+  --bg-hover: #383850;
+  --accent: #00ebd4;
+  --accent-hover: #00c4ae;
+  --text-light: #f8f8f8;
+  --text-muted: #ddd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #2a2a3d);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* =======================
+   Quiz Container
+======================= */
+.EasyLevelContainer {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  padding: 30px 40px;
+  max-width: 600px;
+  width: 100%;
+  margin: 40px auto;
+  text-align: center;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.6s ease-in-out forwards;
+}
+
+/* =======================
+   Headings
+======================= */
+.EasyLevelContainer h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.EasyLevelQuestionContainer h3 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* =======================
+   Questions & Options
+======================= */
+.EasyLevelQuestionContainer ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+}
+
+.EasyLevelQuestionContainer li {
+  margin: 12px 0;
+}
+
+.EasyLevelQuestionContainer label {
+  background: var(--bg-secondary);
+  display: block;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.EasyLevelQuestionContainer input[type="radio"] {
+  display: none;
+}
+
+.EasyLevelQuestionContainer input[type="radio"]:checked + label {
+  border-color: var(--accent);
+  background: var(--bg-primary);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.EasyLevelQuestionContainer label:hover {
+  transform: scale(1.02);
+  background: var(--bg-hover);
+}
+
+/* =======================
+   Buttons
+======================= */
+button {
+  background: var(--accent);
+  color: #1e1e2f;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: #444;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* =======================
+   Animations
+======================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   Responsive
+======================= */
+@media (max-width: 640px) {
+  .EasyLevelContainer {
+    padding: 25px 20px;
+  }
+
+  .EasyLevelContainer h1 {
+    font-size: 1.75rem;
+  }
+
+  .EasyLevelQuestionContainer h3 {
+    font-size: 1.1rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
